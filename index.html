@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijay Satya Prakash — EarlyJobs Application</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--surface:#111118;--glass:rgba(255,255,255,0.04);--glass2:rgba(255,255,255,0.07);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --blue:#3b82f6;--blue2:#60a5fa;--purple:#a78bfa;--cyan:#22d3ee;
+  --text:#f0f0f8;--muted:#8884a0;--mono:'DM Mono',monospace;
+  --syne:'Outfit',sans-serif;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;min-height:100vh}
+
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;border-radius:50%;animation:float linear infinite;opacity:0}
+@keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:0.3}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 20px}
+
+.macos-bar{background:rgba(20,20,30,0.95);backdrop-filter:blur(20px);border-bottom:0.5px solid var(--border);padding:8px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
+.dots{display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;cursor:pointer}
+.dot-r{background:#ff5f57}
+.dot-y{background:#febc2e}
+.dot-g{background:#28c840}
+.mac-title{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 auto}
+.mac-nav{display:flex;gap:20px}
+.mac-nav a{font-size:12px;color:var(--muted);text-decoration:none;cursor:pointer;transition:color 0.2s}
+.mac-nav a:hover{color:var(--text)}
+
+.hero{padding:70px 0 40px;text-align:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:0.5px solid var(--border2);border-radius:20px;padding:6px 14px;font-size:11px;font-family:var(--mono);color:var(--cyan);margin-bottom:24px}
+.hero-tag .ping{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:ping 1.5s ease-in-out infinite}
+@keyframes ping{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.4)}}
+.hero h1{font-family:'Outfit',sans-serif;font-size:clamp(30px,4.5vw,52px);font-weight:800;letter-spacing:-2px;line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,#fff 0%,var(--blue2) 50%,var(--purple) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:14px;color:var(--muted);max-width:520px;margin:0 auto 32px;line-height:1.7;font-family:var(--mono)}
+.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--purple));border:none;color:#fff;padding:11px 24px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;transition:all 0.2s;font-family:var(--sans);text-decoration:none;display:inline-block}
+.btn-primary:hover{transform:translateY(-2px);opacity:0.9}
+.btn-ghost{background:var(--glass);border:0.5px solid var(--border2);color:var(--text);padding:11px 24px;border-radius:8px;font-size:13px;cursor:pointer;transition:all 0.2s;font-family:var(--sans);text-decoration:none;display:inline-block}
+.btn-ghost:hover{background:var(--glass2);transform:translateY(-2px)}
+
+.dashboard-win{margin:28px auto;max-width:740px;background:rgba(15,15,25,0.9);border:0.5px solid var(--border2);border-radius:14px;overflow:hidden;animation:slideUp 0.8s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.win-bar{background:rgba(255,255,255,0.04);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:0.5px solid var(--border)}
+.win-title{font-size:11px;font-family:var(--mono);color:var(--muted);margin:0 auto}
+.dashboard-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.kpi{background:var(--surface);padding:18px;text-align:center}
+.kpi-val{font-family:'Outfit',sans-serif;font-size:24px;font-weight:700;background:linear-gradient(135deg,var(--blue2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.kpi-label{font-size:10px;color:var(--muted);margin-top:3px;font-family:var(--mono)}
+.pipeline-bar{padding:16px;background:var(--surface);border-top:1px solid var(--border)}
+.pipeline-label{font-size:10px;font-family:var(--mono);color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}
+.pipe-stages{display:flex;gap:6px}
+.stage{flex:1;text-align:center;padding:10px 4px;border-radius:6px;font-size:10px;font-family:var(--mono);line-height:1.5}
+.s1{background:rgba(59,130,246,0.12);color:var(--blue2);border:0.5px solid rgba(59,130,246,0.2)}
+.s2{background:rgba(167,139,250,0.12);color:var(--purple);border:0.5px solid rgba(167,139,250,0.2)}
+.s3{background:rgba(34,211,238,0.12);color:var(--cyan);border:0.5px solid rgba(34,211,238,0.2)}
+.s4{background:rgba(74,222,128,0.12);color:#4ade80;border:0.5px solid rgba(74,222,128,0.2)}
+
+.section{padding:50px 0}
+.section-tag{font-size:10px;font-family:var(--mono);color:var(--cyan);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.section-title{font-family:'Outfit',sans-serif;font-size:clamp(22px,3vw,30px);font-weight:700;margin-bottom:8px}
+.section-sub{font-size:13px;color:var(--muted);margin-bottom:32px;line-height:1.7}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:40px}
+.skill-pill{background:var(--glass);border:0.5px solid var(--border);border-radius:8px;padding:11px 14px;font-size:12px;font-family:var(--mono);color:var(--muted);transition:all 0.2s;cursor:default}
+.skill-pill:hover{background:var(--glass2);border-color:var(--blue);color:var(--blue2);transform:translateY(-2px)}
+
+.timeline{display:flex;flex-direction:column;gap:12px}
+.tl-card{background:var(--glass);border:0.5px solid var(--border);border-radius:12px;padding:18px 20px;transition:all 0.25s;cursor:default;position:relative;overflow:hidden}
+.tl-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--blue),var(--purple));opacity:0;transition:opacity 0.2s}
+.tl-card:hover{background:var(--glass2);border-color:var(--border2);transform:translateX(5px)}
+.tl-card:hover::before{opacity:1}
+.tl-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;flex-wrap:wrap;gap:8px}
+.tl-role{font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;color:var(--text)}
+.tl-period{font-family:var(--mono);font-size:10px;color:var(--cyan);background:rgba(34,211,238,0.1);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.tl-company{font-size:12px;color:var(--blue2);margin-bottom:8px;font-family:var(--mono)}
+.tl-desc{font-size:12px;color:var(--muted);line-height:1.7}
+
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;border:0.5px solid var(--border);border-radius:14px;overflow:hidden}
+.compare-col{}
+.compare-head{padding:14px 18px;font-size:11px;font-family:var(--mono);text-align:center;font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.ch-needs{background:rgba(239,68,68,0.08);color:#f87171;border-bottom:0.5px solid rgba(239,68,68,0.2)}
+.ch-delivers{background:rgba(34,211,238,0.08);color:var(--cyan);border-bottom:0.5px solid rgba(34,211,238,0.2)}
+.compare-item{padding:14px 18px;border-bottom:0.5px solid var(--border);font-size:12px;display:flex;align-items:flex-start;gap:10px}
+.compare-item:last-child{border-bottom:none}
+.ci-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.ci-text{line-height:1.5;color:var(--muted)}
+.ci-strong{color:var(--text);font-weight:500;display:block;font-size:12px;margin-bottom:3px}
+.ci-green{color:#4ade80}
+
+.profile-card{background:var(--glass);border:0.5px solid var(--border2);border-radius:14px;padding:22px;max-width:420px;margin:0 auto}
+.pc-top{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.pc-avatar{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--purple));display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;color:#fff;flex-shrink:0}
+.pc-name{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700}
+.pc-role{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:3px}
+.pc-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.pc-stat{background:rgba(255,255,255,0.03);border-radius:8px;padding:12px;text-align:center;border:0.5px solid var(--border)}
+.pc-stat-val{font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;color:var(--cyan)}
+.pc-stat-label{font-size:9px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+.pc-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.badge{font-size:10px;font-family:var(--mono);padding:4px 10px;border-radius:4px;background:rgba(59,130,246,0.1);color:var(--blue2);border:0.5px solid rgba(59,130,246,0.2)}
+
+.mail-win{background:rgba(15,15,25,0.95);border:0.5px solid var(--border2);border-radius:14px;overflow:hidden;max-width:640px;margin:0 auto}
+.mail-bar{background:rgba(255,255,255,0.04);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:0.5px solid var(--border)}
+.mail-field{padding:11px 18px;border-bottom:0.5px solid var(--border);display:flex;gap:12px;align-items:center}
+.mail-label{font-size:11px;font-family:var(--mono);color:var(--muted);min-width:55px}
+.mail-val{font-size:12px;color:var(--text);font-family:var(--mono)}
+.mail-body{padding:18px;font-size:12px;color:var(--muted);line-height:1.9;white-space:pre-line}
+.mail-footer{padding:12px 18px;border-top:0.5px solid var(--border);display:flex;gap:8px;align-items:center}
+
+.footer-cta{padding:70px 0 60px;text-align:center}
+.footer-title{font-family:'Outfit',sans-serif;font-size:clamp(22px,3vw,36px);font-weight:800;margin-bottom:10px;background:linear-gradient(135deg,var(--text),var(--muted));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer-sub{font-size:12px;font-family:var(--mono);color:var(--muted);margin-bottom:28px}
+.footer-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+@media(max-width:600px){
+  .dashboard-grid{grid-template-columns:repeat(2,1fr)}
+  .compare-grid{grid-template-columns:1fr}
+  .compare-head.ch-delivers{display:none}
+  .pipe-stages{flex-wrap:wrap}
+  .stage{min-width:calc(50% - 3px)}
+}
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="macos-bar">
+  <div class="dots">
+    <div class="dot dot-r"></div>
+    <div class="dot dot-y"></div>
+    <div class="dot dot-g"></div>
+  </div>
+  <span class="mac-title">vijay-earlyjobs.app — Fundraising Associate Application</span>
+  <nav class="mac-nav">
+    <a href="#portfolio">Profile</a>
+    <a href="#fit">Fit</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="hero-tag"><span class="ping"></span>Applying — Fundraising Associate, Founder's Office · EarlyJobs</div>
+    <h1>The Operator Who Can Close</h1>
+    <p class="hero-sub">Vijay Satya Prakash — Founder's Office | Fundraising | Strategic Execution | Investor Operations</p>
+    <div class="cta-row">
+      <a href="#portfolio" class="btn-primary">View Profile</a>
+      <a href="#contact" class="btn-ghost">Email Saurav</a>
+      <a href="mailto:saurav@earlyjobs.in?subject=Fundraising Associate, Founder's Office — Vijay Satya Prakash" class="btn-ghost">Send Application</a>
+    </div>
+  </section>
+
+  <div class="dashboard-win">
+    <div class="win-bar">
+      <div class="dots">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+      </div>
+      <span class="win-title">Fundraising Operations Dashboard — EarlyJobs Pre-Series A</span>
+    </div>
+    <div class="dashboard-grid">
+      <div class="kpi"><div class="kpi-val">$2M</div><div class="kpi-label">Target Raise</div></div>
+      <div class="kpi"><div class="kpi-val">150+</div><div class="kpi-label">Cities Active</div></div>
+      <div class="kpi"><div class="kpi-val">22</div><div class="kpi-label">Franchises</div></div>
+      <div class="kpi"><div class="kpi-val">1K+</div><div class="kpi-label">Placements</div></div>
+    </div>
+    <div class="pipeline-bar">
+      <div class="pipeline-label">Investor Pipeline Stages</div>
+      <div class="pipe-stages">
+        <div class="stage s1">Identified<br>VCs</div>
+        <div class="stage s2">Outreach<br>Sent</div>
+        <div class="stage s3">In<br>Conversation</div>
+        <div class="stage s4">Soft<br>Commits</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="portfolio">
+    <div class="section-tag">Profile</div>
+    <div class="section-title">Core Competencies</div>
+    <p class="section-sub">Two years inside founder offices. Built for the EarlyJobs pre-Series A moment.</p>
+    <div class="skills-grid">
+      <div class="skill-pill">Investor Pipeline Mgmt</div>
+      <div class="skill-pill">Seed Deal Structuring</div>
+      <div class="skill-pill">Client Acquisition</div>
+      <div class="skill-pill">CRM and Deal Tracking</div>
+      <div class="skill-pill">Fundraising Collateral</div>
+      <div class="skill-pill">Founder Dashboards</div>
+      <div class="skill-pill">SOP Design</div>
+      <div class="skill-pill">Cross-Functional Ops</div>
+      <div class="skill-pill">AI and Automation</div>
+      <div class="skill-pill">KPI Frameworks</div>
+    </div>
+
+    <div class="section-tag">Experience</div>
+    <div class="section-title" style="margin-bottom:20px">Career Timeline</div>
+    <div class="timeline">
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-role">Chief of Staff</span>
+          <span class="tl-period">Mar 2026 – Present</span>
+        </div>
+        <div class="tl-company">Collectedge (Credfix) · Bengaluru, India</div>
+        <div class="tl-desc">Led client acquisition and data acquisition end to end. Built outreach frameworks, managed deal pipelines from first contact to signed engagement, and designed founder dashboards for real-time acquisition funnel visibility. Translated founder priorities into KPIs and coordinated cross-functional execution with minimal oversight.</div>
+      </div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-role">Program Coordinator</span>
+          <span class="tl-period">Mar 2025 – Mar 2026</span>
+        </div>
+        <div class="tl-company">Melody Mocktail · Tampa, USA (Remote)</div>
+        <div class="tl-desc">Supported seed-stage deal structuring and fundraising operations. Prepared investor materials, tracked fundraising conversations, coordinated due diligence documentation and maintained full pipeline visibility for US-based leadership. Managed program operations across distributed teams with zero in-person oversight.</div>
+      </div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-role">Founder's Office – Operations and Growth</span>
+          <span class="tl-period">Aug 2023 – Mar 2025</span>
+        </div>
+        <div class="tl-company">Nyeras Edu-Tech and Innovations Pvt. Ltd. · Bengaluru, India</div>
+        <div class="tl-desc">Built investor readiness infrastructure from zero. Organized financials, compiled growth metrics and prepared funding documentation that supported early fundraising conversations. Owned full operational backbone including hiring, vendor management, partnership outreach and strategic planning from the company's earliest stage.</div>
+      </div>
+      <div class="tl-card">
+        <div class="tl-top">
+          <span class="tl-role">Co-Founder</span>
+          <span class="tl-period">2021 – 2023</span>
+        </div>
+        <div class="tl-company">Rentify (Recommerce Startup) · India</div>
+        <div class="tl-desc">Co-built a consumer marketplace from zero. Owned supply-side operations, vendor coordination and customer experience end to end. Lived the early-stage founder journey of pitching, validating and building with no safety net.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fit">
+    <div class="section-tag">Why Vijay</div>
+    <div class="section-title">EarlyJobs Needs vs Vijay Delivers</div>
+    <p class="section-sub">Every requirement mapped to direct, verifiable experience.</p>
+    <div class="compare-grid">
+      <div class="compare-col">
+        <div class="compare-head ch-needs">EarlyJobs Needs</div>
+        <div class="compare-item">
+          <span class="ci-icon">📡</span>
+          <div class="ci-text"><span class="ci-strong">Investor Outreach</span>Build and manage VC and angel pipelines for the pre-Series A raise</div>
+        </div>
+        <div class="compare-item">
+          <span class="ci-icon">📊</span>
+          <div class="ci-text"><span class="ci-strong">Strategic Initiatives</span>Translate founder priorities into measurable, trackable execution</div>
+        </div>
+        <div class="compare-item">
+          <span class="ci-icon">🏗️</span>
+          <div class="ci-text"><span class="ci-strong">Founder's Office Operator</span>Works without being managed, owns outcomes from day one</div>
+        </div>
+        <div class="compare-item">
+          <span class="ci-icon">💬</span>
+          <div class="ci-text"><span class="ci-strong">Communication and Collateral</span>Investor updates, pitch materials, stakeholder coordination</div>
+        </div>
+      </div>
+      <div class="compare-col">
+        <div class="compare-head ch-delivers">Vijay Delivers</div>
+        <div class="compare-item">
+          <span class="ci-icon">✅</span>
+          <div class="ci-text"><span class="ci-strong ci-green">Seed deal structuring at Melody Mocktail</span>Tracked investor conversations and prepared due diligence documentation for a live raise</div>
+        </div>
+        <div class="compare-item">
+          <span class="ci-icon">✅</span>
+          <div class="ci-text"><span class="ci-strong ci-green">KPI systems and dashboards at Credfix</span>Real-time founder visibility across acquisition funnels, zero information gaps</div>
+        </div>
+        <div class="compare-item">
+          <span class="ci-icon">✅</span>
+          <div class="ci-text"><span class="ci-strong ci-green">2 years inside founder offices at early stage startups</span>Execution-first, self-directed, trusted with everything sensitive</div>
+        </div>
+        <div class="compare-item">
+          <span class="ci-icon">✅</span>
+          <div class="ci-text"><span class="ci-strong ci-green">Investor readiness infra built at Nyeras from scratch</span>Financials, metrics, and funding narrative where none existed before</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-tag">Recruiter</div>
+    <div class="section-title" style="margin-bottom:20px">Hiring Manager</div>
+    <div class="profile-card" style="margin-bottom:40px">
+      <div class="pc-top">
+        <div class="pc-avatar">SK</div>
+        <div>
+          <div class="pc-name">Saurav Kumar</div>
+          <div class="pc-role">Founder and CEO — EarlyJobs · Bengaluru, India</div>
+        </div>
+      </div>
+      <div class="pc-stat-row">
+        <div class="pc-stat"><div class="pc-stat-val">2024</div><div class="pc-stat-label">Founded</div></div>
+        <div class="pc-stat"><div class="pc-stat-val">150+</div><div class="pc-stat-label">Cities</div></div>
+        <div class="pc-stat"><div class="pc-stat-val">$2M</div><div class="pc-stat-label">Raising</div></div>
+      </div>
+      <div class="pc-badges">
+        <span class="badge">EarlyJobs.ai</span>
+        <span class="badge">VictaMan</span>
+        <span class="badge">IIM Bodhgaya Mentor</span>
+        <span class="badge">AI-Powered Hiring</span>
+        <span class="badge">Franchise Network</span>
+      </div>
+      <a href="mailto:saurav@earlyjobs.in?subject=Fundraising Associate, Founder's Office — Vijay Satya Prakash" class="btn-primary" style="width:100%;text-align:center;font-size:12px;padding:10px">Message Saurav</a>
+    </div>
+
+    <div class="section-tag">Application</div>
+    <div class="section-title" style="margin-bottom:20px">Cover Letter</div>
+    <div class="mail-win">
+      <div class="mail-bar">
+        <div class="dots">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+        </div>
+        <span class="win-title">New Message — Mail</span>
+      </div>
+      <div class="mail-field"><span class="mail-label">To:</span><span class="mail-val">saurav@earlyjobs.in</span></div>
+      <div class="mail-field"><span class="mail-label">Subject:</span><span class="mail-val">Fundraising Associate, Founder's Office — Vijay Satya Prakash</span></div>
+      <div class="mail-field"><span class="mail-label">From:</span><span class="mail-val">reachingoutvijay@gmail.com</span></div>
+      <div class="mail-body">Hi Saurav,
+
+I am applying for the Fundraising Associate role at EarlyJobs. Before my resume, here is why I think I fit this specific moment.
+
+You are preparing a pre-Series A raise while running franchise expansion across 150 plus cities, building the AI assessment platform and staying hands on as CEO. You need someone who owns fundraising operations completely so you can stay focused on what only you can do — building relationships and closing the round.
+
+At Credfix I built client acquisition pipelines and managed deal progression from outreach to signed engagement as Chief of Staff. At Melody Mocktail I worked on seed stage deal structuring, prepared investor materials and tracked fundraising conversations. At Nyeras I built investor readiness infrastructure from scratch — organized financials, compiled growth metrics and prepared documentation that supported early funding conversations.
+
+I also co-founded Rentify in 2021. I have lived the early stage founder journey and understand the pressure you are under.
+
+If you bring me in I will own the investor pipeline, manage all outreach and follow ups, prepare every piece of fundraising collateral and handle the operational weight that slows founders down during a raise. You will not need to chase me. I will chase you with updates.
+
+I am in Bengaluru, available immediately.
+
+Best regards,
+Vijay Satya Prakash
+9866778103 · reachingoutvijay@gmail.com</div>
+      <div class="mail-footer">
+        <a href="mailto:saurav@earlyjobs.in?subject=Fundraising Associate, Founder's Office — Vijay Satya Prakash&body=Hi Saurav,%0A%0AI am applying for the Fundraising Associate role at EarlyJobs..." class="btn-primary" style="font-size:11px;padding:8px 18px">Send</a>
+        <button class="btn-ghost" style="font-size:11px;padding:8px 18px">📎 Attach Resume</button>
+        <span style="font-size:10px;color:var(--muted);font-family:var(--mono);margin-left:auto">Draft saved</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="footer-cta">
+    <div class="footer-title">Built for founders. Ready for execution.</div>
+    <p class="footer-sub">Bengaluru · Available immediately · reachingoutvijay@gmail.com · 9866778103</p>
+    <div class="footer-btns">
+      <a href="mailto:saurav@earlyjobs.in?subject=Fundraising Associate, Founder's Office — Vijay Satya Prakash" class="btn-primary">Send Email</a>
+      <a href="https://www.linkedin.com/in/vijay-sathya-prakash" target="_blank" class="btn-ghost">LinkedIn Profile</a>
+      <a href="#portfolio" class="btn-ghost">Back to Top</a>
+    </div>
+  </section>
+
+</div>
+
+<script>
+const pc = document.getElementById('particles');
+const colors = ['#3b82f6','#a78bfa','#22d3ee','#60a5fa','#818cf8'];
+for(let i = 0; i < 22; i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const sz = Math.random() * 3 + 1;
+  p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*12}s`;
+  pc.appendChild(p);
+}
+</script>
+</body>
+</html>
